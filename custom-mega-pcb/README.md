@@ -5,6 +5,10 @@ CE 351 course project at Fort Lewis College. The Gerber job file names
 the project `Jangas_Course_Project`. Many parts come from Arduino's
 `UNO-TH_Rev3e` and `MEGA2560_Rev3e` Eagle libraries.
 
+The project file began as the course's Skyboard file, which I emptied
+before drawing this board. The Skyboard itself is the course's board, not
+my design.
+
 <p align="center">
 <img src="docs/schematic.png" alt="Schematic" width="46%"/>
 &nbsp;
@@ -29,7 +33,7 @@ All parts are on the top side, so `PnP_bottom.txt` is empty.
 
 ```
 custom-mega-pcb/
-├── schematic/skyboard.sch, skyboard.brd   # Eagle design files
+├── schematic/custom_mega.sch, custom_mega.brd   # Eagle design files
 ├── gerbers/                               # copper, mask, paste, silk, outline, drill, job file, pick-and-place
 └── docs/
     ├── schematic.png                      # schematic of this board
@@ -45,7 +49,7 @@ custom-mega-pcb/
   The schematic also has a TB6612FNG motor driver and an ultrasonic-sensor
   header; the board file has a USB-B connector and an OPA344 op-amp; the
   Gerber pick-and-place adds the AMS1117 regulator.
-- `schematic/skyboard.brd` has parts placed but no routed copper: 0 traces,
+- `schematic/custom_mega.brd` has parts placed but no routed copper: 0 traces,
   0 vias and 79 airwires on 28 nets. The routed copper exists only in
   `docs/layout.png` (which still shows a few yellow airwires) and in the
   Gerbers.
@@ -53,4 +57,6 @@ custom-mega-pcb/
   show a different, earlier CE 351 board (an adjustable supply with an LED
   bar graph, built around an LT3080 and TLC274 op-amps). The ERC window in
   `erc_clean.png` lists 9 errors and 22 warnings for that board.
-- The repo has no photo or test record of a fabricated copy of this board.
+- I assembled and programmed this board as the controller for a
+  self-balancing robot. The repo has no photo or test record of the
+  assembled board.
