@@ -162,7 +162,7 @@ ISR(TIMER3_OVF_vect){
                 tmr3state = TMR3_IDLE;
                 noteIndex = 0;
             }
-
+            else {
                 TCNT3 = 65536 - REST;
                 tmr3state = TMR3_PLAY_NOTE;
             }
