@@ -3,8 +3,8 @@
 An ATmega2560 sketch that sends typed messages between boards over infrared.
 It is UART-style serial over a 38 kHz IR carrier, with a small message
 format on top. The same sketch has both the transmit and receive paths.
-It is a CE 351 lab: the sketch started from a lab template, and the
-`// Your Code//` comments mark the parts students completed.
+It is a CE 351 lab: the sketch started from the course's template, and the
+`// Your Code//` comments mark the parts I completed.
 
 ## How it works
 
@@ -28,15 +28,32 @@ It is a CE 351 lab: the sketch started from a lab template, and the
 
 ## Using it
 
-Serial monitor at 9600 baud:
+Set the serial monitor to 9600 baud and its line ending to *Carriage Return*.
 
-- `m`: type a message (up to 28 characters), end with Enter.
+- `mHELLO`: store a message of up to 28 characters. Type the `m` and the text on
+  one line.
 - `S`: send it over IR.
-- `R`: print the last received message, its addresses and both checksums.
+- `R`: print the last received message, its addresses and both checksums. The
+  labels "computed" and "received" are swapped.
+
+## Limits
+
+- The checksum is a plain sum, so it does not notice two bytes that swapped
+  places.
+- The sender recognises the end of a message by a zero byte. If the checksum
+  itself is zero, it keeps sending past the message. That is about 1 message in
+  256, and always the empty message.
+- The addresses are sent and printed, but the receiver does not check that a
+  message is meant for it.
+- There is no timeout, acknowledgement or retry.
+- A message that is too long for the 32-byte buffer is dropped. An unread message
+  is lost with it, because both use the same buffer. This check has run in a
+  simulator, not on the board.
+- A new message can overwrite the last one while `R` prints it.
 
 ## Files
 
-`src/ir_link/ir_link.ino` (about 240 lines).
+`src/ir_link/ir_link.ino` (244 lines).
 
 ## Hardware
 

@@ -12,7 +12,7 @@ my design.
 <p align="center">
 <img src="docs/schematic.png" alt="Schematic" width="46%"/>
 &nbsp;
-<img src="docs/layout.png" alt="Board layout" width="46%"/>
+<img src="docs/layout.png" alt="An earlier board layout" width="46%"/>
 </p>
 
 ## What is on the board
@@ -29,6 +29,10 @@ From the pick-and-place file that goes with the Gerbers (`gerbers/PnP_top.txt`):
 
 All parts are on the top side, so `PnP_bottom.txt` is empty.
 
+The silkscreen in the Gerbers also labels sockets for an MPU-6050 gyro, a left
+and a right motor driver and an ultrasonic sensor, and a 6-pin connector for each
+of the two motors.
+
 ## Files
 
 ```
@@ -37,7 +41,7 @@ custom-mega-pcb/
 ├── gerbers/                               # copper, mask, paste, silk, outline, drill, job file, pick-and-place
 └── docs/
     ├── schematic.png                      # schematic of this board
-    ├── layout.png                         # board layout of this board
+    ├── layout.png                         # earlier layout of this board, with a different outline
     ├── layout_with_copper.png             # earlier CE 351 board (see note)
     ├── layout_traces_only.png             # earlier CE 351 board (see note)
     └── erc_clean.png                      # ERC window for the earlier board (see note)

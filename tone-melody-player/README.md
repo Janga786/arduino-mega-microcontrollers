@@ -6,6 +6,9 @@ Each note is a square wave made by toggling the pin with a
 `nop` delay loop; `melody[]` and `rhythm[]` arrays hold the notes and
 their lengths, so another tune is a data change.
 
+The A and A# notes play an octave too low: their two delay values are twice what
+they should be.
+
 This is the simple busy-wait version. The
 [`interrupt-music-box/`](../interrupt-music-box/) sketches do the same job
 with timer interrupts.
