@@ -39,7 +39,7 @@ void loop() {
 uint16_t i;
 char cmd;
 uint16_t crossCount;
-uint8_t cross[NUM_SAMPLES >> 3];
+uint8_t cross[NUM_SAMPLES >> 1]; // an upward crossing takes two samples, so 256 samples hold at most 128
 uint16_t frequency, period;
 uint16_t sum;
         if (Serial.available()) { 
