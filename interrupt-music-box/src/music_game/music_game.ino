@@ -1,4 +1,4 @@
-The music game
+// The music game
 #define SPEAKER_PIN 5
 #define BUTTON_PIN 9 // The bottom button
 char buff[20];
