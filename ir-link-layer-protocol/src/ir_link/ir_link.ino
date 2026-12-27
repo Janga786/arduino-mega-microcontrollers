@@ -214,6 +214,10 @@ ISR(USART1_RX_vect) {
       case RX_DATA_BYTES:            
           if ((receiveIRBuffer[receiveBufferIndex++] =  UDR1) == '\0')    
              usart1ISRstate = RX_CHECKSUM;            
+          else if (receiveBufferIndex >= MAX_BUFFER_SIZE - 1) { // no room left for the '\0' and the checksum
+             receiveNewMessage = false;                         // the last message was overwritten,
+             usart1ISRstate = RX_IDLE;                          // so drop both
+          }
           break;         
       case RX_CHECKSUM:
           // Your Code//

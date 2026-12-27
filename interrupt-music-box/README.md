@@ -2,9 +2,10 @@
 
 Three CE 351 sketches that play notes on a speaker from timer interrupts on
 the ATmega2560. Commands come in over the serial monitor (9600 baud).
-`music_game.ino` and `music_game_advanced.ino` started from a lab template;
-the "Inside here, you need to..." comments in both, and the `// Your Code //`
-markers in `music_game.ino`, come from it.
+`music_game.ino` and `music_game_advanced.ino` started from the course's
+template; the "Inside here, you need to..." comments in both, and the
+`// Your Code //` markers in `music_game.ino`, come from it. The three note
+values in `music_box.ino` come from the lab as well.
 
 A 12-second clip of the course board running one of these sketches is in
 [`docs/speaker_demo.mp4`](docs/speaker_demo.mp4). The clip has no audio track.
@@ -19,14 +20,15 @@ A 12-second clip of the course board running one of these sketches is in
 
 Despite its name, `music_game_advanced` is the simpler song-player version.
 
-## Known issues
+## Limits
 
-- Line 1 of `music_game.ino` is the bare text `The music game`, which is
-  not a comment, so that sketch does not compile until the line is removed
-  or commented out.
-- `music_game_advanced.ino` does not compile either: the `else {` before
-  the rest-reload lines (around line 165) is missing, so the `}` on line 168
-  closes the `switch` early and the `break;` after it falls outside.
+- In the game, Timer3 wraps around every 1.05 s, so a press that comes exactly
+  that much too late counts as correct. The button is not debounced.
+- The note names in the sketches are off: `music_box.ino` says A4, G#4, G4 and
+  plays B5, A5, G5.
+- An earlier version of `music_game_advanced.ino` did not compile, because an
+  `else {` was missing. The corrected one compiles and has not been tried on a
+  board.
 
 ## Hardware
 
