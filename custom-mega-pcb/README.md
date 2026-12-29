@@ -15,6 +15,19 @@ my design.
 <img src="docs/layout.png" alt="An earlier board layout" width="46%"/>
 </p>
 
+## The assembled board
+
+<p align="center">
+<img src="docs/assembled_front.jpg" alt="The green board with its parts soldered on and the microcontroller's footprint still empty" width="48%"/>
+&nbsp;
+<img src="docs/assembled_with_modules.jpg" alt="The board with the battery, speaker, ultrasonic sensor and gyro module connected" width="48%"/>
+</p>
+
+I took these photos in December 2025, before I soldered the ATmega2560 on, so its
+square footprint in the middle is empty. On the right, the battery pack, speaker,
+ultrasonic sensor and MPU-6050 gyro are plugged in. The motor driver sits on the
+back.
+
 ## What is on the board
 
 From the pick-and-place file that goes with the Gerbers (`gerbers/PnP_top.txt`):
@@ -41,6 +54,8 @@ custom-mega-pcb/
 ├── gerbers/                               # copper, mask, paste, silk, outline, drill, job file, pick-and-place
 └── docs/
     ├── schematic.png                      # schematic of this board
+    ├── assembled_front.jpg                # soldered board, before the ATmega2560
+    ├── assembled_with_modules.jpg         # the same board with battery, speaker and sensors
     ├── layout.png                         # earlier layout of this board, with a different outline
     ├── layout_with_copper.png             # earlier CE 351 board (see note)
     ├── layout_traces_only.png             # earlier CE 351 board (see note)
@@ -62,5 +77,5 @@ custom-mega-pcb/
   bar graph, built around an LT3080 and TLC274 op-amps). The ERC window in
   `erc_clean.png` lists 9 errors and 22 warnings for that board.
 - I assembled and programmed this board as the controller for a
-  self-balancing robot. The repo has no photo or test record of the
-  assembled board.
+  self-balancing robot. The repo has no photo of the board with the ATmega2560
+  on it and no test record.
