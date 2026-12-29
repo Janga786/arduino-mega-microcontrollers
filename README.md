@@ -12,13 +12,13 @@ Everything here is small. Each folder's README says what the code does, what its
 limits are, and what is not in the repo.
 
 <p align="center">
-<img src="custom-mega-pcb/docs/schematic.png" alt="Schematic of the custom ATmega2560 board" width="46%"/>
+<img src="custom-mega-pcb/docs/layout.png" alt="Eagle layout of the custom ATmega2560 board" width="49%"/>
 &nbsp;
-<img src="custom-mega-pcb/docs/layout.png" alt="An earlier layout of the custom ATmega2560 board" width="46%"/>
+<img src="custom-mega-pcb/docs/assembled_with_modules.jpg" alt="The soldered board with battery, speaker, ultrasonic sensor and gyro connected, before its main chip was added" width="44%"/>
 </p>
 
-The layout on the right is an earlier revision. The newest one is in the
-[Gerber files](custom-mega-pcb/gerbers).
+The custom board: its layout, and the soldered board in December 2025 before the
+main chip went on.
 
 ## Projects
 
